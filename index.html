@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Processing Using Matrices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Image Processing Studio</h1>
+        <p>Explore image processing using mathematical matrices</p>
+    </header>
+
+    <main class="container">
+
+        <section class="upload-section">
+            <h2>Upload Your Image</h2>
+            <input type="file" id="upload" accept="image/*">
+            <p id="fileName">No image selected</p>
+        </section>
+
+        <section class="image-section">
+
+            <div class="image-box">
+                <h3>Original Image</h3>
+                <canvas id="originalCanvas"></canvas>
+            </div>
+
+            <div class="image-box">
+                <h3>Processed Image</h3>
+                <canvas id="resultCanvas"></canvas>
+            </div>
+
+        </section>
+
+        <section class="controls">
+
+            <h2>Image Editing Tools</h2>
+
+            <div class="control-group">
+                <label for="brightness">
+                    Brightness: <span id="brightnessValue">0</span>
+                </label>
+                <input type="range" id="brightness"
+                       min="-100" max="100" value="0">
+            </div>
+
+            <div class="control-group">
+                <label for="contrast">
+                    Contrast: <span id="contrastValue">0</span>
+                </label>
+                <input type="range" id="contrast"
+                       min="-100" max="100" value="0">
+            </div>
+
+            <div class="buttons">
+                <button id="grayscaleBtn">Grayscale</button>
+                <button id="resetBtn">Reset Image</button>
+                <button id="downloadBtn">Download Image</button>
+            </div>
+
+        </section>
+
+        <section class="info">
+            <h2>Image Information</h2>
+            <p id="dimensions">Image dimensions: Not available</p>
+            <p id="pixelInfo">Pixel matrix: Not available</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mini Project: Image Processing Using Matrices</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
