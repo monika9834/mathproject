@@ -173,3 +173,55 @@ footer {
         width: 100%;
     }
 }
+
+
+.rgb-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.preview {
+    text-align: center;
+    margin: 20px;
+    overflow: auto;
+}
+
+#rgbCanvas {
+    max-width: 100%;
+    border: 2px solid #2563eb;
+}
+
+.rgb-table-container {
+    overflow: auto;
+    max-height: 400px;
+    margin-top: 20px;
+}
+
+#rgbTable {
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#rgbTable th {
+    background: #1d4ed8;
+    color: white;
+    padding: 10px;
+}
+
+#rgbTable td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+#rgbTable tr:nth-child(even) {
+    background: #eff6ff;
+}
+
+.rgb-section button {
+    margin: 8px;
+}
+

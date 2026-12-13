@@ -69,6 +69,32 @@
             <p id="dimensions">Image dimensions: Not available</p>
             <p id="pixelInfo">Pixel matrix: Not available</p>
         </section>
+    
+<section class="rgb-section">
+    <h2>RGB Pixel Matrix Viewer</h2>
+
+    <input type="file" id="rgbUpload" accept="image/*">
+
+    <div class="preview">
+        <canvas id="rgbCanvas"></canvas>
+    </div>
+
+    <button onclick="generateRGBMatrix()">
+        Generate RGB Matrix
+    </button>
+
+    <button onclick="downloadRGB()">
+        Download RGB Matrix
+    </button>
+
+    <h3>RGB Matrix Output</h3>
+
+    <div id="rgbDimensions"></div>
+
+    <div class="rgb-table-container">
+        <table id="rgbTable"></table>
+    </div>
+</section>
 
     </main>
 
@@ -79,3 +105,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+

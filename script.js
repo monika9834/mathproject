@@ -273,3 +273,183 @@ function showPixelMatrix() {
     pixelInfo.textContent = result;
 
 }
+
+
+const rgbCanvas = document.getElementById("rgbCanvas");
+const rgbCtx = rgbCanvas.getContext("2d");
+
+let rgbImageData = null;
+
+// UPLOAD IMAGE
+
+document.getElementById("rgbUpload").addEventListener(
+    "change", function(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = function() {
+
+        // Resize image for readable matrix
+        const maxSize = 15;
+
+        const scale = Math.min(
+            1,
+            maxSize / Math.max(img.width, img.height)
+        );
+
+        rgbCanvas.width = Math.max(
+            1, Math.round(img.width * scale)
+        );
+
+        rgbCanvas.height = Math.max(
+            1, Math.round(img.height * scale)
+        );
+
+        rgbCtx.drawImage(
+            img,
+            0,
+            0,
+            rgbCanvas.width,
+            rgbCanvas.height
+        );
+
+        rgbImageData = rgbCtx.getImageData(
+            0,
+            0,
+            rgbCanvas.width,
+            rgbCanvas.height
+        );
+
+        generateRGBMatrix();
+
+        URL.revokeObjectURL(url);
+    };
+
+    img.onerror = function() {
+        alert("Unable to load image.");
+        URL.revokeObjectURL(url);
+    };
+
+    img.src = url;
+});
+
+// GENERATE RGB MATRIX
+
+function generateRGBMatrix() {
+
+    if (!rgbImageData) {
+        alert("Please upload an image first!");
+        return;
+    }
+
+    const width = rgbCanvas.width;
+    const height = rgbCanvas.height;
+
+    const data = rgbImageData.data;
+
+    let table = "<tr><th>Y/X</th>";
+
+    for (let x = 0; x < width; x++) {
+        table += `<th>${x}</th>`;
+    }
+
+    table += "</tr>";
+
+    for (let y = 0; y < height; y++) {
+
+        table += `<tr><th>${y}</th>`;
+
+        for (let x = 0; x < width; x++) {
+
+            const index = (y * width + x) * 4;
+
+            const R = data[index];
+            const G = data[index + 1];
+            const B = data[index + 2];
+
+            table += `
+                <td style="background-color:rgb(${R},${G},${B});">
+                    <span style="
+                        background:white;
+                        padding:3px;
+                        border-radius:4px;
+                        color:black;
+                    ">
+                        (${R},${G},${B})
+                    </span>
+                </td>
+            `;
+        }
+
+        table += "</tr>";
+    }
+
+    document.getElementById("rgbTable").innerHTML = table;
+
+    document.getElementById("rgbDimensions").textContent =
+        `Width: ${width} | Height: ${height} | Total Pixels: ${width * height}`;
+}
+
+// DOWNLOAD RGB MATRIX
+
+function downloadRGB() {
+
+    if (!rgbImageData) {
+        alert("Upload an image first!");
+        return;
+    }
+
+    const width = rgbCanvas.width;
+    const height = rgbCanvas.height;
+    const data = rgbImageData.data;
+
+    let csv = "Y/X,";
+
+    csv += Array.from(
+        { length: width },
+        (_, i) => i
+    ).join(",") + "\n";
+
+    for (let y = 0; y < height; y++) {
+
+        let row = [y];
+
+        for (let x = 0; x < width; x++) {
+
+            const index = (y * width + x) * 4;
+
+            const R = data[index];
+            const G = data[index + 1];
+            const B = data[index + 2];
+
+            row.push(`"(${R},${G},${B})"`);
+        }
+
+        csv += row.join(",") + "\n";
+    }
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "RGB_Pixel_Matrix.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
